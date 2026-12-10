@@ -1,0 +1,92 @@
+export const servicios = [
+  {
+    id: 1,
+    categoria: "Manicura",
+    serviceName: "Gel manicura",
+    price: 450,
+  },
+  {
+    id: 2,
+    categoria: "Manicura",
+    serviceName: "clasic manicura",
+    price: 450,
+  },
+  {
+    id: 3,
+    categoria: "Manicura",
+    serviceName: "Servivio 1",
+    price: 450,
+  },
+  {
+    id: 1,
+    categoria: "Pedicura",
+    serviceName: " OPI Pedicure",
+    price: 450,
+  },
+  {
+    id: 2,
+    categoria: "Pedicura",
+    serviceName: "Pedicure Clasico",
+    price: 450,
+  },
+  {
+    id: 3,
+    categoria: "Pedicura",
+    serviceName: "Servivio 3",
+    price: 450,
+  },
+  {
+    id: 4,
+    categoria: "Pedicura",
+    serviceName: "Servivio 4",
+    price: 450,
+  },
+  {
+    id: 5,
+    categoria: "Pedicura",
+    serviceName: "Servivio 5",
+    price: 450,
+  },
+  {
+    id: 1,
+    categoria: "Acrilico",
+    serviceName: "Regular polish",
+    price: 450,
+  },
+  {
+    id: 2,
+    categoria: "Acrilico",
+    serviceName: "Gel Polish",
+    price: 450,
+  },
+  {
+    id: 3,
+    categoria: "Acrilico",
+    serviceName: "Servivio 3",
+    price: 450,
+  },
+  {
+    id: 4,
+    categoria: "Acrilico",
+    serviceName: "Servivio 4",
+    price: 450,
+  },
+  {
+    id: 1,
+    categoria: "Esmaltado en Gel",
+    serviceName: "Servivio 1",
+    price: 450,
+  },
+  {
+    id: 2,
+    categoria: "Esmaltado en Gel",
+    serviceName: "Servivio 2",
+    price: 450,
+  },
+  {
+    id: 3,
+    categoria: "Esmaltado en Gel",
+    serviceName: "Servivio 3",
+    price: 450,
+  },
+];
