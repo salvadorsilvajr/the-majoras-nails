@@ -1,14 +1,13 @@
 import { useState, useRef } from "react";
-import UseMyUserContext from "../context/UserContext";
-import Input from "../components/Basicos/Input";
-import Buttons from "../components/Basicos/Buttons";
-// import Msg from "../components/Basicos/Msg";
-import Imagenes from "../components/Basicos/Imagenes";
+import UseMyUserContext from "../../context/UserContext";
+import Input from "../../components/Basicos/Input";
+import Buttons from "../../components/Basicos/Buttons";
+import Imagenes from "../../components/Basicos/Imagenes";
 import { useNavigate, Link } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
-import useUploadImage from "../hooks/useUploadImage";
-import { useUpdateDoc, delOldUserPic } from "../hooks/useUpdateDoc";
-import Back from "../components/Back";
+import useUploadImage from "../../hooks/useUploadImage";
+import { useUpdateDoc, delOldUserPic } from "../../hooks/useUpdateDoc";
+import { toast } from "react-toastify";
 
 const EditUser = () => {
   const navigate = useNavigate();
@@ -27,24 +26,36 @@ const EditUser = () => {
     displayName: dataUser.displayName,
     photoURL: "",
     photoRef: "",
-    company: dataUser.company,
-    title: dataUser.title,
+    telefono: dataUser.telefono,
+    phone: "",
+    // company: dataUser.company,
+    // title: dataUser.title,
   });
   const userOldPic = userState.dataUser.photoRef;
-  // console.log(formData);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    let cleanPhone = "";
+    if (e.target.value.length > 10) {
+      toast.error("Favor de Ingresar un numero valido", {
+        position: "bottom-center",
+        autoClose: false,
+      });
+    }
+    if (name === "telefono") {
+      e.target.value.replaceAll("-", "");
+      cleanPhone = e.target.value.replace(/\D/g, "");
+    }
     setFormData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: cleanPhone,
     }));
   };
 
   const handleOnSubmit = (e) => {
     e.preventDefault();
-    delOldUserPic(userOldPic, "userImages");
-    updateUser(id, formData);
+    delOldUserPic(userOldPic, "JinxuserImages");
+    updateUser(id, formData, "JinxUsers");
     dispatchUser({ type: "UPDATE", payload: { formData } });
   };
 
@@ -113,7 +124,7 @@ const EditUser = () => {
                             nameFile,
                             setProgress,
                             setFormData,
-                            "userImages",
+                            "JinxuserImages",
                           );
                         }}
                         ref={myPic}
@@ -124,7 +135,7 @@ const EditUser = () => {
                         name="file"
                         // value=''
                         variant="text"
-                        required
+                        // required
                       />
                       {/* *****************  Linea *********************** */}
                       {/* <div className="mt-2">
@@ -146,6 +157,18 @@ const EditUser = () => {
               />
               <Input
                 onChange={handleChange}
+                labelname="Telefono"
+                // maxLength="10"
+                name="telefono"
+                value={formData.telefono}
+                variant="text"
+                required
+                placeholder="No espacios, Solo Numeros"
+                type="text"
+              />
+
+              {/* <Input
+                onChange={handleChange}
                 labelname="Company"
                 name="company"
                 value={formData.company}
@@ -164,7 +187,7 @@ const EditUser = () => {
                 required
                 placeholder="Ypur Title in the Company"
                 type="text"
-              />
+              /> */}
               {isPending ? (
                 <Buttons
                   estilo="full"

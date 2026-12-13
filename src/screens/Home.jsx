@@ -1,16 +1,13 @@
-import UseProductsContext from "../../context/ProductContext";
-import { Categories } from "../../data/dropdownOptios";
-import Imagen1 from "../../assets/logofull.jpeg";
-import DisplayArtPieces from "./DisplayArtPieces";
-import SocialMedia from "../../components/SocialMedia";
-import Imagenes from "../../components/Basicos/Imagenes";
-import Fonts from "../../components/Basicos/Fonts";
-import { categorias } from "../../data/cardsData";
-import { servicios } from "../../data/servicios";
-import PrintList from "../../printer/PrintList";
+import UseProductsContext from "../context/ProductContext";
+import Imagen1 from "../assets/logofull.jpeg";
+import SocialMedia from "../components/SocialMedia";
+import Imagenes from "../components/Basicos/Imagenes";
+import { categorias } from "../data/cardsData";
+import { servicios } from "../data/servicios";
+import PrintList from "../printer/PrintList";
 import { useState } from "react";
-import GoogleMap from "../../components/GoogleMap";
-import QRWithLogo from "../../components/QRwithLogo";
+import GoogleMap from "../components/GoogleMap";
+import QRWithLogo from "../components/QRwithLogo";
 
 const Home = () => {
   const { ProductsState } = UseProductsContext();
@@ -19,7 +16,6 @@ const Home = () => {
   const [id, setId] = useState("");
 
   const GaleriaFotos = ProductsState.items;
-  // console.log(GaleriaFotos);
 
   return (
     <>
@@ -110,11 +106,6 @@ const Home = () => {
           {GaleriaFotos.map((item) => (
             <div key={item.id}>
               <div className="w-72 flex flex-col shrink-0 snap-center ">
-                {/* <Link
-                    className="gallery-div-img"
-                    state={item}
-                    to={`/displayDetails/${item.id}`}
-                  > */}
                 <Imagenes
                   tamano="land"
                   estilo="land"

@@ -1,40 +1,30 @@
-// import FormFields from "./screens/FormFields";
-import UserCases from "./screens/UserCases";
 import UseProductsContext from "./context/ProductContext";
 import { ToastContainer } from "react-toastify";
 import { Route, Routes, Link } from "react-router-dom";
 import Login from "./screens/Login";
-import Home from "./screens/Home/Home";
+import Home from "./screens/Home";
 import SignUp from "./screens/SignUp";
-import EditUser from "./screens/EditUser";
 import UseMyUserContext from "./context/UserContext";
-import ProductsCases from "./screens/ProductsCases";
 import NotFound from "./screens/NotFound";
-import CreateProduct from "./screens/CreateProduct";
-import HamburgerMenu from "./components/Basicos/HamburgerMenu";
+import CreateProduct from "./screens/UserPage/CreateProduct";
 import { useState } from "react";
 import RandomImg from "./components/RandomImg";
-import { Categories } from "./data/dropdownOptios";
-import Navbar from "./components/Navbar";
 import Footer from "./components/footer";
 import Header from "./components/Header";
 import UserPage from "./screens/UserPage/UserPage";
-import Menu from "./screens/Menu";
-import Gallery from "./screens/Gallery";
+import Menu from "./screens/Reservar/Menu";
+import Gallery from "./screens/UserPage/Gallery";
 import ContactUs from "./screens/ContactUs";
-import DisplayDetails from "./screens/DisplayDetails";
-import Appoinment from "./screens/Appoinment";
-import AppointmentForm from "./screens/appointmetForm";
-import Servicios from "./screens/Servicios";
-import Staff from "./screens/Staff";
-import Confirmar from "./screens/Confirmar";
-import Calendar from "./screens/Calendar";
-import Profile from "./screens/Profile";
-import EditarCitas from "./screens/EditarCitas";
+import Appoinment from "./screens/Reservar/Appoinment";
+import Servicios from "./screens/Reservar/Servicios";
+import Staff from "./screens/Reservar/Staff";
+import Confirmar from "./screens/Reservar/Confirmar";
+import Calendar from "./screens/UserPage/Calendar";
+import Profile from "./screens/UserPage/Profile";
+import EditarCitas from "./screens/UserPage/EditarCitas";
 
 function App() {
   const token = import.meta.env.VITE_PUBLIC_WHATSAPP_TOKEN;
-  // console.log(token);
   const { userState } = UseMyUserContext();
   const { ProductsState } = UseProductsContext();
   const [show, setShow] = useState(false);
@@ -51,7 +41,7 @@ function App() {
           <Routes>
             <Route path="/" exact={true} element={<Home />} />
             <Route path="/contactUs" element={<ContactUs />} />
-            <Route path="/calendar" element={<Calendar />} />
+            {/* <Route path="/calendar" element={<Calendar />} /> */}
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<SignUp />} />
 

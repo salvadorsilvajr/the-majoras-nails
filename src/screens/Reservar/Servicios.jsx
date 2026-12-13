@@ -1,9 +1,9 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import Fonts from "../components/Basicos/Fonts";
-import { categorias } from "../data/cardsData";
-import { servicios } from "../data/servicios";
-import UseAppoimnetContext from "../context/AppoimentContext";
+import Fonts from "../../components/Basicos/Fonts";
+import { categorias } from "../../data/cardsData";
+import { servicios } from "../../data/servicios";
+import UseAppoimnetContext from "../../context/AppoimentContext";
 
 const Servicios = () => {
   const navigate = useNavigate();

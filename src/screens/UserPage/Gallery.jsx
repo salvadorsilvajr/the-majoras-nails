@@ -1,15 +1,12 @@
 import React from "react";
-import UseMyUserContext from "../context/UserContext";
-import UseProductsContext from "../context/ProductContext";
-import Imagenes from "../components/Basicos/Imagenes";
-import Buttons from "../components/Basicos/Buttons";
-import Input from "../components/Basicos/Input";
-import Fonts from "../components/Basicos/Fonts";
-import { MdOutlineEditNote } from "react-icons/md";
+import UseMyUserContext from "../../context/UserContext";
+import UseProductsContext from "../../context/ProductContext";
+import Imagenes from "../../components/Basicos/Imagenes";
+import Fonts from "../../components/Basicos/Fonts";
 import { MdOutlineDeleteForever } from "react-icons/md";
 import { Link, Outlet, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { Products } from "../hooks/useProducts";
+import { Products } from "../../hooks/useProducts";
 
 const Gallery = () => {
   const { ProductsState } = UseProductsContext();

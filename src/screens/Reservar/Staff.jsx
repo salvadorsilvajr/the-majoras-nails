@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import { staff } from "../data/cardsData";
-import Imagenes from "../components/Basicos/Imagenes";
-import Fonts from "../components/Basicos/Fonts";
+import { staff } from "../../data/cardsData";
+import Imagenes from "../../components/Basicos/Imagenes";
+import Fonts from "../../components/Basicos/Fonts";
 import { MdCheckBoxOutlineBlank } from "react-icons/md";
-import UseAppoimnetContext from "../context/AppoimentContext";
+import UseAppoimnetContext from "../../context/AppoimentContext";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 

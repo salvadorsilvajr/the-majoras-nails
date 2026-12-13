@@ -1,6 +1,6 @@
 import { toast } from "react-toastify";
-import Fonts from "../components/Basicos/Fonts";
-import UseAppoimnetContext from "../context/AppoimentContext";
+import Fonts from "../../components/Basicos/Fonts";
+import UseAppoimnetContext from "../../context/AppoimentContext";
 
 import React, { useState, useEffect } from "react";
 // import { collection, getDocs } from 'firebase/firestore';

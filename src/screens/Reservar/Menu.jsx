@@ -1,15 +1,15 @@
 import { Outlet } from "react-router-dom";
 import { NavLink } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import UseMyUserContext from "../context/UserContext";
-import { useUsers } from "../hooks/useUsers";
+import UseMyUserContext from "../../context/UserContext";
+import { useUsers } from "../../hooks/useUsers";
 import { FaCalendarDays } from "react-icons/fa6";
 import { MdCheckCircle } from "react-icons/md";
 import { HiClipboardDocumentList } from "react-icons/hi2";
 import { FaLongArrowAltRight } from "react-icons/fa";
 import { FaUsers } from "react-icons/fa6";
-import Fonts from "../components/Basicos/Fonts";
-import Back from "../components/Back";
+import Fonts from "../../components/Basicos/Fonts";
+import Back from "../../components/Back";
 
 const UserPage = () => {
   const navigate = useNavigate();

@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import UseAppoimentContext from "../context/AppoimentContext";
+import UseAppoimentContext from "../../context/AppoimentContext";
 import { toast } from "react-toastify";
 import { Link, useNavigate } from "react-router-dom";
-import Buttons from "../components/Basicos/Buttons";
-import { Appoiments } from "../hooks/UseAppoiments";
+import Buttons from "../../components/Basicos/Buttons";
+import { Appoiments } from "../../hooks/UseAppoiments";
 
 const Confirmar = () => {
   const { handleAdd, isPending } = Appoiments();

@@ -1,15 +1,13 @@
 import { useState } from "react";
-import UseAppoimnetContext from "../context/AppoimentContext";
-import { Products } from "../hooks/useProducts";
-import { Appoiments } from "../hooks/UseAppoiments";
-import Input from "../components/Basicos/Input";
-import Buttons from "../components/Basicos/Buttons";
-import Fonts from "../components/Basicos/Fonts";
-import Select from "../components/Basicos/Select";
+import UseAppoimnetContext from "../../context/AppoimentContext";
+import { Appoiments } from "../../hooks/UseAppoiments";
+import Buttons from "../../components/Basicos/Buttons";
+import Fonts from "../../components/Basicos/Fonts";
+import Select from "../../components/Basicos/Select";
 import { MdOutlineEditNote } from "react-icons/md";
 import { MdOutlineDeleteForever } from "react-icons/md";
 import { Link, Outlet, useNavigate } from "react-router-dom";
-import { Status } from "../data/status";
+import { Status } from "../../data/status";
 
 const EditarCitas = () => {
   const now = new Date();

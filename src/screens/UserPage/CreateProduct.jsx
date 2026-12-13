@@ -1,20 +1,16 @@
 import { useState, useRef, useEffect } from "react";
-import UseProductsContext from "../context/ProductContext";
-import UseMyUserContext from "../context/UserContext";
-import Input from "../components/Basicos/Input";
-import Fonts from "../components/Basicos/Fonts";
-import Imagenes from "../components/Basicos/Imagenes";
-import Select from "../components/Basicos/Select";
-import Buttons from "../components/Basicos/Buttons";
-import Textarea from "../components/Basicos/Textarea";
-import addImage from "../assets/addImage.png";
-import { Categories } from "../data/dropdownOptios";
+import UseProductsContext from "../../context/ProductContext";
+import UseMyUserContext from "../../context/UserContext";
+import Input from "../../components/Basicos/Input";
+import Fonts from "../../components/Basicos/Fonts";
+import Imagenes from "../../components/Basicos/Imagenes";
+import Buttons from "../../components/Basicos/Buttons";
+import addImage from "../../assets/addImage.png";
 import { v4 as uuidv4 } from "uuid";
-import useUploadImage from "../hooks/useUploadImage";
+import useUploadImage from "../../hooks/useUploadImage";
 import { toast } from "react-toastify";
-import { Products } from "../hooks/useProducts";
+import { Products } from "../../hooks/useProducts";
 import { useNavigate } from "react-router-dom";
-// import Msg from "../components/Basicos/Msg";
 
 const CreateProduct = () => {
   const navigate = useNavigate();
