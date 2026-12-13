@@ -70,7 +70,7 @@ const Gallery = () => {
                     key={item.id}
                     className="flex flex-wrap border mb-2 rounded-lg border-gray-300 lg:justify-center lg:items-center min-h-10"
                   >
-                    <div className="flex flex-row w-full lg:w-1/2 justify-evenly items-center lg:justify-end">
+                    <div className="flex flex-row w-full lg:w-1/2 justify-center items-center ">
                       <div className="h-30 w-30   md:flex justify-center items-center">
                         <Imagenes
                           className={

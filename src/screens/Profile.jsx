@@ -34,7 +34,6 @@ const EditUser = () => {
     // title: dataUser.title,
   });
   const userOldPic = userState.dataUser.photoRef;
-  console.log(formData.telefono);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

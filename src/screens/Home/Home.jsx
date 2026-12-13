@@ -19,7 +19,7 @@ const Home = () => {
   const [id, setId] = useState("");
 
   const GaleriaFotos = ProductsState.items;
-  console.log(GaleriaFotos);
+  // console.log(GaleriaFotos);
 
   return (
     <>

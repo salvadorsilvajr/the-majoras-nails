@@ -2,12 +2,13 @@ import { Outlet } from "react-router-dom";
 import { NavLink } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import UseMyUserContext from "../../context/UserContext";
-import { useUsers } from "../../hooks/useUsers";
+// import { useUsers } from "../../hooks/useUsers";
 import { FaUserEdit } from "react-icons/fa";
 import { RiImageAddFill } from "react-icons/ri";
-import { PiSignOutFill } from "react-icons/pi";
+// import { PiSignOutFill } from "react-icons/pi";
 import { FcCalendar } from "react-icons/fc";
 import { GrGallery } from "react-icons/gr";
+import { MdEditCalendar } from "react-icons/md";
 import Fonts from "../../components/Basicos/Fonts";
 import Buttons from "../../components/Basicos/Buttons";
 import Back from "../../components/Back";
@@ -15,14 +16,14 @@ import Back from "../../components/Back";
 const UserPage = () => {
   const navigate = useNavigate();
   const { userState } = UseMyUserContext();
-  const { logout } = useUsers();
+  // const { logout } = useUsers();
   const user = userState.dataUser;
 
-  const handleLogOut = () => {
-    logout();
-    navigate("/");
-    // window.location.reload();
-  };
+  // const handleLogOut = () => {
+  //   logout();
+  //   navigate("/");
+  //   // window.location.reload();
+  // };
   return (
     <>
       <Back />
@@ -30,22 +31,21 @@ const UserPage = () => {
         <div className="flex flex-row lg:w-6/8 w-full justify-evenly m-2 border border-1 border-gray-300 rounded-lg">
           {user && user.isAdmin === "1" ? (
             <>
-              {" "}
-              <NavLink end className="my-auto" to="/userPage">
+              <NavLink
+                end
+                className="my-auto  hover:bg-primary/10"
+                to="/userPage"
+              >
                 {({ isActive }) => (
                   <div
                     className={
                       isActive
-                        ? "flex-col bg-gray-300 rounded-lg px-3 md:px-1 "
+                        ? "flex-col  rounded-lg px-3 md:px-1 "
                         : "flex-col"
                     }
                   >
                     <div className="md:w-16 xl:w-20  flex justify-center">
-                      <FcCalendar size="3rem" />
-                      {/* <Imagenes
-                                      src={user.photoURL}
-                                      alt={user.displayName}
-                                    ></Imagenes> */}
+                      <FcCalendar className="size-5 md:size-7" />
                     </div>
                     <div className="md:w-16 lg:w-18 flex text-center justify-center  ">
                       <Fonts>Citas</Fonts>
@@ -54,9 +54,31 @@ const UserPage = () => {
                 )}
               </NavLink>
               <NavLink
+                end
+                className="my-auto  hover:bg-primary/10"
+                to="/userPage/editarCitas"
+              >
+                {({ isActive }) => (
+                  <div
+                    className={
+                      isActive
+                        ? "flex-col  rounded-lg px-3 md:px-1 "
+                        : "flex-col"
+                    }
+                  >
+                    <div className="md:w-16 xl:w-20  flex justify-center">
+                      <MdEditCalendar className="size-5 md:size-7" />
+                    </div>
+                    <div className="md:w-16 lg:w-18 flex text-center justify-center  ">
+                      <Fonts>Editar</Fonts>
+                    </div>
+                  </div>
+                )}
+              </NavLink>
+              <NavLink
                 to="/userPage/Profile"
                 end
-                className="p-3 hover:bg-primary/10 rounded-lg"
+                className="my-auto hover:bg-primary/10 rounded-lg"
               >
                 {({ isActive }) => (
                   <div
@@ -77,7 +99,7 @@ const UserPage = () => {
               </NavLink>
               <NavLink
                 to="/userPage/addGaleria"
-                className="p-3 hover:bg-primary/10 rounded-lg"
+                className="my-auto hover:bg-primary/10 rounded-lg"
               >
                 {({ isActive }) => (
                   <div
@@ -98,7 +120,7 @@ const UserPage = () => {
               </NavLink>
               <NavLink
                 to="/userPage/galeria"
-                className="p-3 hover:bg-primary/10 rounded-lg"
+                className="my-auto hover:bg-primary/10 rounded-lg"
               >
                 {({ isActive }) => (
                   <div
@@ -117,9 +139,9 @@ const UserPage = () => {
                   </div>
                 )}
               </NavLink>
-              <NavLink
+              {/* <NavLink
                 onClick={handleLogOut}
-                className="p-3 hover:bg-primary/10 rounded-lg"
+                className="hover:bg-primary/10 rounded-lg"
                 to="#"
               >
                 {({ isActive }) => (
@@ -138,7 +160,7 @@ const UserPage = () => {
                     </div>
                   </div>
                 )}
-              </NavLink>
+              </NavLink> */}
             </>
           ) : (
             <>
@@ -161,7 +183,7 @@ const UserPage = () => {
                   </Buttons>
                 )}
               </NavLink>
-              <NavLink onClick={handleLogOut} className="my-auto" to="#">
+              {/* <NavLink onClick={handleLogOut} className="my-auto" to="#">
                 {({ isActive }) => (
                   <div
                     className={
@@ -178,7 +200,7 @@ const UserPage = () => {
                     </div>
                   </div>
                 )}
-              </NavLink>
+              </NavLink> */}
             </>
           )}
         </div>

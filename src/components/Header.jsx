@@ -5,13 +5,22 @@ import Imagenes from "../components/Basicos/Imagenes";
 import Fonts from "../components/Basicos/Fonts";
 // import { MenuHeader } from "../data/dropdownOptios";
 import UseMyUserContext from "../context/UserContext";
+import { useUsers } from "../hooks/useUsers";
 import { FaUserPlus } from "react-icons/fa";
 import { FcCalendar } from "react-icons/fc";
+import { PiSignOutFill } from "react-icons/pi";
 import { GiBarbedNails } from "react-icons/gi";
 import Logo from "../assets/logo.jpg";
 
 export default function ScrollComponent() {
   const { userState } = UseMyUserContext();
+  const { logout } = useUsers();
+
+  const handleLogOut = () => {
+    logout();
+    navigate("/");
+    // window.location.reload();
+  };
   // const navigate = useNavigate();
 
   const user = userState.dataUser;
@@ -25,20 +34,38 @@ export default function ScrollComponent() {
               <Imagenes src={Logo} alt="Company Logo"></Imagenes>
             </Link>
           </div>
-          <div>
+          <div className="hidden md:block">
             <Fonts tamano="subtitle" color="primary">
               The Majora's Nail's
             </Fonts>
           </div>
-          <div className="flex flex-row items-center w-2/8 justify-evenly">
+          <div className="flex flex-row items-center w-4/8 md:w-2/8 justify-evenly">
             {user && (
               <>
+                <NavLink onClick={handleLogOut} className="my-auto" to="#">
+                  {({ isActive }) => (
+                    <div
+                      className={
+                        isActive
+                          ? "flex-col  rounded-lg px-3 md:px-1 "
+                          : "flex-col"
+                      }
+                    >
+                      <div className="md:w-16   flex justify-center items-center">
+                        <PiSignOutFill size="1.6rem" />
+                      </div>
+                      <div className="md:w-16 lg:w-18 flex text-center justify-center hidden md:block ">
+                        <Fonts>LogOut</Fonts>
+                      </div>
+                    </div>
+                  )}
+                </NavLink>
                 <NavLink className="my-auto" to="/userpage">
                   {({ isActive }) => (
                     <div
                       className={
                         isActive
-                          ? "flex-col bg-gray-300 rounded-lg px-3 md:px-1 "
+                          ? "flex-col bg-gray-300 rounded-lg md:px-3 md:px-1 "
                           : "flex-col"
                       }
                     >
@@ -48,7 +75,7 @@ export default function ScrollComponent() {
                           alt={user.displayName}
                         ></Imagenes>
                       </div>
-                      <div className="md:w-16 lg:w-18 flex text-center justify-center hidden md:block ">
+                      <div className="md:w-16 lg:w-18 flex text-center justify-center  ">
                         <Fonts>Menu</Fonts>
                       </div>
                     </div>
@@ -59,12 +86,12 @@ export default function ScrollComponent() {
                     <div
                       className={
                         isActive
-                          ? "flex-col bg-gray-300 rounded-lg px-3 md:px-1 "
+                          ? "flex-col bg-gray-300 rounded-lg md:px-3 md:px-1 "
                           : "flex-col"
                       }
                     >
                       <div className="md:w-16 xl:w-20  flex justify-center">
-                        <FcCalendar size="3rem" />
+                        <FcCalendar className="size-8 md:size-12" />
                         {/* <Imagenes
                         src={user.photoURL}
                         alt={user.displayName}

@@ -50,7 +50,7 @@ export default function Select({
                 onClick={() => {
                   setFormData((prevState) => ({
                     ...prevState,
-                    ["category"]: option.name,
+                    ["status"]: option.name,
                   }));
                 }}
               >

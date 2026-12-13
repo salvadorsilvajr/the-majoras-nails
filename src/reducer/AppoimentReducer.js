@@ -13,7 +13,11 @@ export const AppoimentReducer = (state, action) => {
       // console.log(action.payload.service);
       return {
         ...state,
-        myAppoiment: { ...state.myAppoiment, servicio: action.payload.service },
+        myAppoiment: {
+          ...state.myAppoiment,
+          servicio: action.payload.service,
+          status: "New",
+        },
         // myAppoiment: [action.payload],
       };
     case "ADD_STAFF":

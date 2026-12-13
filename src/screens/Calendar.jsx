@@ -12,7 +12,7 @@ export default function AppointmentCalendar() {
   const [appointments, setAppointments] = useState([]);
   const Appointments = AppoimentsState.appoiments;
 
-  console.log(Appointments);
+  // console.log(Appointments);
 
   // 1. Fetch appointments from your database
   useEffect(() => {

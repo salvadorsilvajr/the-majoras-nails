@@ -14,8 +14,6 @@ const Servicios = () => {
     navigate("/menu/especialista");
   };
 
-  console.log(AppoimentsState);
-
   return (
     <div className="w-7/8 mb-24 md:w-4/8 lg:w-3/8 bg-white rounded-2xl shadow-md border border-gray-100 p-6">
       <div className="flex justify-center m-4">

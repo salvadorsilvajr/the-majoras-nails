@@ -30,6 +30,7 @@ import Staff from "./screens/Staff";
 import Confirmar from "./screens/Confirmar";
 import Calendar from "./screens/Calendar";
 import Profile from "./screens/Profile";
+import EditarCitas from "./screens/EditarCitas";
 
 function App() {
   const token = import.meta.env.VITE_PUBLIC_WHATSAPP_TOKEN;
@@ -56,6 +57,7 @@ function App() {
 
             <Route path="/userpage" element={<UserPage />}>
               <Route index element={<Calendar />} />
+              <Route path="editarCitas" element={<EditarCitas />} />
               <Route path="profile" element={<Profile />} />
               <Route path="addGaleria" element={<CreateProduct />} />
               <Route path="galeria" element={<Gallery />} />
